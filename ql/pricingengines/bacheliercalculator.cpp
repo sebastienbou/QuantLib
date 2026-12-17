@@ -364,7 +364,7 @@ namespace QuantLib {
         if (maturity <= QL_EPSILON || stdDev_ <= QL_EPSILON) {
             return 0.0;
         }
-        // Volga = d^2 / stdDev_ * Vega
+        // Volga = d^2 * sqrt(T) / stdDev_ * Vega
         Real vega = this->vega(maturity);
         return (d_ * d_ * std::sqrt(maturity) / stdDev_) * vega;
     }
