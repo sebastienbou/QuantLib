@@ -519,6 +519,6 @@ namespace QuantLib {
         Real vega = this->vega(maturity);
 
         // Volga = Vega * d1 * d2 * sqrt(T) / stdDev_
-        return vega * d1_ * d2_ * sqrt(maturity) / stdDev_;
+        return vega * d1_ * d2_ * std::sqrt(maturity) / stdDev_;
     }
 }
